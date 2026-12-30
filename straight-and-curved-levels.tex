@@ -1,0 +1,667 @@
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Plane sets that tell straight level lines from curved ones},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Plane sets that tell straight level lines from curved ones}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a compact set $K$ in the unit square of the plane which every $C^2$ function with straight level lines maps onto a set of length zero, while every $C^2$ function with a curved level through a point of $K$ maps it onto a set with nonempty interior. In particular, all orthogonal and all radial projections of $K$ have length zero, but its distance set from every point of the plane contains an interval, and its sum with every circle has interior points. A real-analytic function near the square maps $K$ onto a null set or onto a set with interior, according to whether all its levels are straight or not. The set has Hausdorff and lower box dimension one. For a given Hausdorff gauge it can be chosen with gauge measure zero exactly when the lower limit of the ratio of the gauge to the diameter is zero.
+\end{abstract}
+\noindent\textbf{Keywords.} Orthogonal projections; radial projections; pinned distance sets; Hausdorff gauge; Venetian blinds; sums with circles.
+
+\noindent\textbf{MSC 2020.} 28A75; 28A78; 28A80.
+
+\section{Introduction}\label{s:intro}
+A compact plane set may have orthogonal projections of length zero in every direction and still be large when it is looked at along curves. Circles are the basic example. For a point $p$, the image of a set $K$ under the distance $|z-p|$ is its distance set with pin $p$, and it can be thought of as a projection of $K$ along the circles centred at $p$. We ask how far apart the two behaviours can be for one and the same set. We prove that they can be separated completely: there is a single compact set which is negligible for every family of straight level lines, and which every function with a curved level through one of its points maps onto a set with interior. The symbols are listed in the \hyperref[app:notation]{table at the end}.
+
+\leavevmode\phantomsection\label{par:Q}%
+Let $\mathbb R$ and $\mathbb R^2$ be the real line and the plane, let $Q=[0,1]^2$, write $z=(x,y)$ for a point of $\mathbb R^2$, $|\cdot|$ for the Euclidean norm and for the absolute value, and $|E|$ for the Lebesgue measure of $E\subset\mathbb R$, or its outer measure if $E$ is not measurable.
+
+\leavevmode\phantomsection\label{par:f}%
+For a real function $f$ of class $C^2$ with gradient $\nabla f=(f_x,f_y)$ and second derivatives $f_{xx}$, $f_{xy}$, $f_{yy}$ put
+\begin{equation}\label{e:Cf}
+C_f=f_y^2f_{xx}-2f_xf_yf_{xy}+f_x^2f_{yy}.
+\end{equation}
+At a point where $\nabla f\ne0$ the number $C_f/|\nabla f|^3$ is, up to sign, the curvature of the level curve of $f$. We say that $f$ has \emph{straight levels} on an open set if $C_f$ vanishes there.
+
+\leavevmode\phantomsection\label{par:p}%
+For $p\in\mathbb R^2$ let $F_p(z)=|z-p|$ and $D_p(z)=|z-p|^2$. Then $C_{D_p}=8D_p$, so the levels of $D_p$ are curved at every point other than $p$.
+
+\leavevmode\phantomsection\label{par:h}%
+A gauge is a nondecreasing function $h:[0,\infty)\to[0,\infty)$ with $h(0)=0$ and $h(t)\to0$ as $t\downarrow0$. We write $\mathcal H^h$ for the Hausdorff measure defined by $h$, and $\mathcal H^s$ when $h(t)=t^s$ with $s>0$. For a bounded set $E$ let $N_t(E)$ be the least number of sets of diameter at most $t$ which cover $E$, let $\dim_{\mathrm H}E$ be the Hausdorff dimension and $\underline\dim_{\mathrm B}E=\liminf_{t\downarrow0}\log N_t(E)/\log(1/t)$ the lower box dimension.
+
+\begin{theorem}\label{t:main}
+For a gauge $h$ the following are equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] $\displaystyle\liminf_{t\downarrow0}h(t)/t=0$.
+\item[\textup{(ii)}] \phantomsection\label{par:Kdef}For every $R_0>0$ and $0<\varepsilon<1/4$ there is a compact set $K\subset Q$ with the following properties.
+ \begin{enumerate}
+ \item[\textup{(a)}] \phantomsection\label{par:O}If $O\subset\mathbb R^2$ is open and $f\in C^2(O)$ has straight levels, then $|f(K\cap O)|=0$.
+ \item[\textup{(b)}] If $O\subset\mathbb R^2$ is open, $f\in C^2(O)$, and $C_f(x)\ne0$ at some point $x\in K\cap O$, then $f(K\cap O)$ has nonempty interior, and $f(x)$ lies in the closure of this interior.
+ \item[\textup{(c)}] For every $p$ with $|p|\le R_0$,
+ \[
+ F_p(K)\supset\bigl[\min_QF_p+\varepsilon,\ \max_QF_p-\varepsilon\bigr].
+ \]
+ \item[\textup{(d)}] $\mathcal H^h(K)=0$, $\ \liminf_{t\downarrow0}N_t(K)h(t)=0\ $ and $\ \dim_{\mathrm H}K=\underline\dim_{\mathrm B}K=1$.
+ \end{enumerate}
+\item[\textup{(iii)}] \phantomsection\label{par:E}There are a bounded set $E\subset\mathbb R^2$ with $\mathcal H^h(E)=0$ and a point $p$ with $|F_p(E)|>0$.
+\end{enumerate}
+\end{theorem}
+
+In words: almost no line of a one-parameter family of lines which fills an open set meets $K$, while the values of the parameter for which a curve meets $K$ contain an interval for every family with a curved member through a point of $K$. By (iii) no smaller gauge measure is possible, even if one asks only for a single pinned distance set of positive length. Figure~\ref{f:levels} shows level lines of the two kinds.
+
+\begin{figure}[t]\centering
+\input{figs/levels}
+\caption{Level lines in the square. Upper row: straight levels, for which the image of $K$ has length zero. Lower row: curved levels, for which the image of $K$ contains an interval. The same set $K$ serves all functions of both kinds.}\label{f:levels}
+\end{figure}
+
+\begin{corollary}\label{c:list}
+The set $K$ in \textup{(ii)} has the following properties.
+\begin{enumerate}
+\item[\textup{(1)}] \phantomsection\label{par:uu}For every unit vector $u$ the projection $u\cdot K=\{u\cdot z:z\in K\}$ has length zero.
+\item[\textup{(2)}] \phantomsection\label{par:cc}For every $c\in\mathbb R^2$ the set of directions $\{(z-c)/|z-c|:z\in K\setminus\{c\}\}$ has length zero on the unit circle.
+\item[\textup{(3)}] For every $p\in\mathbb R^2$ the set $F_p(K)$ contains an interval. \phantomsection\label{par:AA}More generally $\{|A(z-p)|:z\in K\}$ contains an interval for every invertible real $2\times2$ matrix $A$.
+\item[\textup{(4)}] Let $f$ be real analytic in a connected neighbourhood of $Q$. If $f$ has straight levels, then $|f(K)|=0$. Otherwise $f(K)$ has nonempty interior.
+\item[\textup{(5)}] \phantomsection\label{par:q}For a real polynomial $f$, either $f(x,y)=q(ax+by)$ with a polynomial $q$ of one variable and $a,b\in\mathbb R$, and then $|f(K)|=0$, or $f(K)$ has nonempty interior.
+\end{enumerate}
+\end{corollary}
+
+Property (2) says that $K$ is invisible from every point of the plane, including the points of $K$. As an example, the functions $y/(x+1)$ and $y(x+1)$ look alike on $Q$. The levels of the first are the lines through $(-1,0)$, so it maps $K$ onto a null set. The levels of the second are hyperbolas, so its image of $K$ contains an interval. Figure~\ref{f:retained} illustrates (c). The next statement collects properties which are uniform in the function.
+
+\begin{theorem}\label{t:more}
+Assume \textup{(i)}. For given $R_0>0$ and $0<\varepsilon<1/4$ the set $K$ in \textup{(ii)} can be chosen so that also the following hold.
+\begin{enumerate}
+\item[\textup{(1)}] \phantomsection\label{par:R}For every $R>0$ there is $\lambda>0$ such that $F_p(K)$ contains an interval of length $\lambda$ whenever $|p|\le R$.
+\item[\textup{(2)}] \phantomsection\label{par:S1}For every $r>0$ the set $K+rS^1$ has nonempty interior, where $S^1$ is the unit circle. For $0<a<b$ there is $d>0$ such that $K+rS^1$ contains a disc of radius $d$ for every $r\in[a,b]$.
+\end{enumerate}
+\phantomsection\label{par:hi}If $h_1,h_2,\dots$ is a countable list of gauges satisfying \textup{(i)}, then one set $K$ has all these properties for each of them, where the sequence of scales along which $N_t(K)h_i(t)$ tends to zero may depend on $i$.
+\end{theorem}
+
+\begin{figure}[t]\centering
+\input{figs/retained}
+\caption{Property (c). Every circle about $p$ whose radius lies in the shaded range meets the set $K$, for every $p$ in the disc $|p|\le R_0$.}\label{f:retained}
+\end{figure}
+
+\begin{remark}\label{r:sharp}
+(1) The number $\varepsilon$ in (c) cannot be replaced by zero: with $p\in Q$ and $|p|\le R_0$ this would give $0\in F_p(K)$, so $K$ would contain $Q\cap\{p:|p|\le R_0\}$, a set of positive area. (2) The number $\lambda$ in Theorem~\ref{t:more}(1) must tend to zero as $R\to\infty$. Indeed $F_p(z)-|p|+z\cdot p/|p|\to0$ uniformly on $Q$ as $|p|\to\infty$, the sets $u\cdot K$ have length zero, and the length of a compact set of numbers is upper semicontinuous in the Hausdorff metric. (3) \phantomsection\label{par:seg}If $I$ is a segment in a direction $e$, then $K+I$ has area zero, since its projection to the line orthogonal to $e$ is a projection of $K$. So $K$ plus any segment is a null set, and $K$ plus any circle has interior. (4) In (b) it is not enough that $C_f$ is not identically zero: a smooth function can be curved only in a disc which does not meet $K$.
+\end{remark}
+
+\subsection{Relation to earlier work}
+Davies \cite{Davies} constructed plane sets whose projections are prescribed, up to null sets, in almost every direction. Talagrand \cite{Talagrand} found compact sets whose projection is an interval in one direction and null in all others; see \cite[Theorem 2.5]{Katay}. K\'atay also obtained a compact set which is invisible from every point and whose projection to one of the axes is an interval \cite[Corollary~2.8]{Katay}. Chang, McDonald and Taylor \cite{CMT} proved a theorem on prescribed projections along the translates of a curve. Chang, Fraser, McDonald, Meyer and Taylor \cite{CFMMT} proved one for general one-parameter families of maps satisfying geometric conditions. Their Theorem~3.1 replaces a curve by a finite union of discs whose images stay large for an interval of parameters and are small for a disjoint compact set of parameters. Among their applications are prescribed pinned distances for almost every pin on a line and prescribed radial projections for almost every centre on a line. The method in all these papers, as here, is that of Venetian blinds: a segment is cut into short pieces and each piece is turned about its midpoint. There are three new points. The small images are required for all families of lines at once, with no exceptional parameter. All curved families are treated at the same time and are kept large by the same set. What is kept is an interval, and not only a set of positive length.
+
+Simon and Taylor \cite{ST1} proved that if a compact set $A$ of dimension one has $\sigma$-finite length, then $A+S^1$ has area zero if and only if $A$ meets every rectifiable curve in length zero. Consequently almost every pinned distance set of a compact purely unrectifiable set of finite length is null \cite[Corollary~2.8]{ST1}. So a set as in Theorem~\ref{t:main} cannot have $\sigma$-finite length (Proposition~\ref{p:sigma}), and condition (i) shows that there is no other obstruction in terms of gauges. In \cite{ST2} the same authors study the interior of $A+\Gamma$ for curves $\Gamma$ and sets $A$ with a product structure. Self-similar sets of dimension one which satisfy the open set condition and do not lie on a line are invisible from every point, by a theorem of Simon and Solomyak \cite{SS} (see also \cite[Theorem~2.7]{Katay}). They have finite length, so by \cite{ST1} almost all their pinned distance sets are null.
+
+\subsection{Idea of the proof}
+A direction $\varphi$ and a number $s$ determine the line $\{w:u_\varphi\cdot w=s\}$, where $u_\varphi=(\cos\varphi,\sin\varphi)$. Let $M$ be a large odd integer. A curved level of $f$ contains points whose normal directions fill an interval, and since the function $2\sin(M\varphi)$ oscillates fast and takes the values $\pm2$, one of these points has its tangent line in the family
+\begin{equation}\label{e:family}
+\{w:u_\varphi\cdot w=2\sin(M\varphi)\}.
+\end{equation}
+Around such a point we rotate a short segment, transversal to the level, through almost all directions. The value of $f$ at the point is not lost. The image of the small set obtained is short for a function with straight levels, unless the level line through the point is close to the tangent line, hence close to the family \eqref{e:family}. A fixed one-parameter family of lines is close to the rapidly oscillating family \eqref{e:family} only for a small set of its members. This holds however many points have been used. A last step replaces the squares by networks of segments, which allows us to choose the covering scale after everything else. Figure~\ref{f:map} shows how the statements depend on each other.
+
+\begin{figure}[t]\centering
+\input{figs/map}
+\caption{The parts of the proof of Theorem~\ref{t:main}(ii). The left column makes the images under straight families small, the right column keeps the images under curved ones, and both enter the rotation step.}\label{f:map}
+\end{figure}
+
+\section{Level curves}\label{s:levels}
+\subsection{Straight levels}
+\leavevmode\phantomsection\label{par:u}%
+For $\varphi\in\mathbb R$ let $u_\varphi=(\cos\varphi,\sin\varphi)$ and $u'_\varphi=(-\sin\varphi,\cos\varphi)$. Where $\nabla f\ne0$, let $\psi$ be a continuous choice of the angle of $\nabla f$, so that $\nabla f=|\nabla f|u_\psi$. If $f$ is of class $C^2$, then
+\[
+\nabla\psi=\frac{1}{|\nabla f|^2}\bigl(f_xf_{xy}-f_yf_{xx},\ f_xf_{yy}-f_yf_{xy}\bigr),
+\]
+and therefore
+\begin{equation}\label{e:jac}
+\det D(f,\psi)=\frac{C_f}{|\nabla f|^2},\qquad
+\nabla\psi\cdot u'_\psi=\frac{C_f}{|\nabla f|^3}.
+\end{equation}
+
+\begin{lemma}\label{l:straight}
+Let $f$ be of class $C^2$ on an open disc $U$, with $\nabla f\ne0$ and $C_f=0$ on $U$. Then for every $w\in U$ both $f$ and $\psi$ are constant on the chord $\{w'\in U:u_{\psi(w)}\cdot(w'-w)=0\}$.
+\end{lemma}
+\begin{proof}
+The component through $w$ of the level set of $f$ is a $C^2$ curve, closed in $U$, with unit tangent $u'_\psi$. By \eqref{e:jac} the angle $\psi$ is constant along it. So it is a straight segment without endpoints in $U$, that is, a chord.
+\end{proof}
+
+\begin{lemma}\label{l:poly}
+A real polynomial $f$ has straight levels if and only if $f(x,y)=q(ax+by)$ for a polynomial $q$ of one variable and real numbers $a,b$.
+\end{lemma}
+\begin{proof}
+A direct computation shows that $C_f=0$ for $f=q(ax+by)$. Conversely, let $C_f=0$ and let $f$ be nonconstant. By Lemma~\ref{l:straight}, near a regular point $w$ the function $f$ is constant on a segment, and since $f$ is a polynomial, it is constant on the whole line containing the segment. There are regular points with two different values of $f$, and their lines do not cross, so they are parallel. The line of any other regular point carries a value different from one of these two, so it is parallel to both. Hence the derivative of $f$ in one fixed direction vanishes on the open set of regular points, and therefore everywhere.
+\end{proof}
+
+\subsection{Curved levels}
+\leavevmode\phantomsection\label{par:PDn}%
+Let $D$ be a closed disc in the interior of $Q$ and $n\ge1$ an integer. We denote by $\mathcal P(D,n)$ the set of all $g\in C^1(D)$ with
+\begin{equation}\label{e:class}
+|g|\le n,\qquad \tfrac1n\le|\nabla g|\le n,\qquad|\nabla g(z)-\nabla g(w)|\le n|z-w|,
+\end{equation}
+\begin{equation}\label{e:sep}
+|g(z)-g(w)|+|N_g(z)-N_g(w)|\ge\tfrac1n|z-w|
+\end{equation}
+for all $z,w\in D$, \phantomsection\label{par:Ng}where $N_g=\nabla g/|\nabla g|$ is the unit normal of the levels. By \eqref{e:sep} two different points of the same level have different unit normals $N_g$. The conditions are preserved under convergence in $C^1(D)$, so by the theorem of Arzel\`a and Ascoli $\mathcal P(D,n)$ is a compact subset of $C^1(D)$. All conditions become weaker when $n$ increases, so $\mathcal P(D,n)\subset\mathcal P(D,n+1)$.
+
+\begin{lemma}\label{l:class}
+Let $f$ be of class $C^2$ near a point $x$ in the interior of $Q$, with $C_f(x)\ne0$. Then every sufficiently small closed disc $D$ which contains $x$ has the property that $f\in\mathcal P(D,n)$ for some $n$.
+\end{lemma}
+\begin{proof}
+Since $C_f(x)\ne0$, we have $\nabla f(x)\ne0$, and by \eqref{e:jac} the derivative of the map $(f,\psi)$ at $x$ is invertible. On a small disc the derivative of this map is close to its value at $x$. Integrating along segments we find $c'>0$ with $|f(z)-f(w)|+|\psi(z)-\psi(w)|\ge c'|z-w|$ on the disc. If the disc is small, then $|\psi(z)-\psi(w)|\le2|N_f(z)-N_f(w)|$. This gives \eqref{e:sep}. The bounds in \eqref{e:class} hold because $f$ is of class $C^2$ on the closed disc and $\nabla f$ has no zero there.
+\end{proof}
+
+The next lemma says that a level can be followed until its normal has any prescribed direction in a certain interval, and that this interval can be kept fixed when the function and the value change a little (Figure~\ref{f:chart}).
+
+\begin{lemma}\label{l:arc}
+\phantomsection\label{par:arc}Let $G$ be an open subset of $D$, let $g\in\mathcal P(D,n)$, $\hat z\in G$ and $s=g(\hat z)$. There are a neighbourhood $\mathcal N$ of $(g,s)$ in $\mathcal P(D,n)\times\mathbb R$ and a closed nondegenerate interval $\Phi$ with the following property. For every $(g',s')\in\mathcal N$ \phantomsection\label{par:Y}there is a compact arc $Y\subset G$ on which $g'=s'$ and on which a continuous choice of the angle of $\nabla g'$ takes all values in $\Phi$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{par:xi}Take orthogonal coordinates $(\xi,\zeta)$ with origin $\hat z$ and with the $\zeta$-axis in the direction of $\nabla g(\hat z)$. There is a rectangle $|\xi|\le l$, $|\zeta|\le l'$ in $G$ on which $\partial g/\partial\zeta>0$, on which the angle $\psi$ of $\nabla g$ varies by less than $1/10$, and such that $g<s$ on the side $\zeta=-l'$ and $g>s$ on the side $\zeta=l'$. In this rectangle the level $g=s$ is the graph of a $C^1$ function on $[-l,l]$. By \eqref{e:sep} the angle $\psi$ is injective on the graph, so it has different values at the two endpoints. Let $\Phi$ be a closed nondegenerate interval strictly between these two values. If $(g',s')$ is close to $(g,s)$ in $C^1(D)\times\mathbb R$, then the level $g'=s'$ in the rectangle is also a graph on $[-l,l]$, uniformly close to the first one, and the angles of $\nabla g'$ at its endpoints are close to those of $\nabla g$. So they lie on the two sides of $\Phi$, and by continuity all values in $\Phi$ are taken on the graph.
+\end{proof}
+
+\begin{figure}[t]\centering
+\input{figs/chart}
+\caption{A curved level contains, for each normal direction $u_\varphi$ in an interval, a point with that normal. The dashed tangent lines turn with $\varphi$.}\label{f:chart}
+\end{figure}
+
+\section{Lines close to an oscillating family}\label{s:lines}
+\leavevmode\phantomsection\label{par:pair}%
+Let $j\ge1$ be an integer. A \emph{straight pair of order $j$} is a pair $(U,P)$ of an open disc $U$, with centre $c$ and radius $r\in[1/j,1]$, and a function $P\in C^2(U)$ with $\nabla P\ne0$ and $C_P=0$ on $U$, such that the closed disc $U'$ with centre $c$ and radius $r/2$ meets $Q$ and
+\begin{equation}\label{e:pair}
+|\nabla P|\le j,\qquad |\nabla\psi|\le j,\qquad |\psi-\psi(c)|\le\tfrac1{10}\qquad\text{on }U,
+\end{equation}
+where $\psi$ is the angle of $\nabla P$. A straight pair of order $j$ is also one of order $j+1$. \phantomsection\label{par:nu}Put $\nu=u_{\psi(c)}$. See Figure~\ref{f:pair}.
+
+\begin{figure}[t]\centering
+\input{figs/pair}
+\caption{A straight pair. The function $P$ is constant on each chord. The chord through a point $w$ of the smaller disc $U'$ meets the diameter in the direction $\nu$, so that the position on this diameter is a parameter for the chords in question.}\label{f:pair}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:b}%
+For an odd positive integer $M$ let $b_M(\varphi)=2\sin(M\varphi)$. Since $M$ is odd,
+\begin{equation}\label{e:odd}
+b_M(\varphi+\pi)=-b_M(\varphi),\qquad u_{\varphi+\pi}=-u_\varphi,
+\end{equation}
+so the condition $|u_\varphi\cdot w-b_M(\varphi)|<M^{-2}$ depends on $\varphi$ modulo $\pi$ only.
+
+\begin{lemma}\label{l:lines}
+\phantomsection\label{par:EM}Let $(U,P)$ be a straight pair and let $E_M(U,P)$ be the set of values
+\[
+E_M(U,P)=\bigl\{P(w):w\in U',\ |u_{\psi(w)}\cdot w-b_M(\psi(w))|<M^{-2}\bigr\}.
+\]
+Then $|E_M(U,P)|\to0$ as $M\to\infty$ through the odd integers.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{par:sigma}For $|\sigma|<r$ put $\delta(\sigma)=c+\sigma\nu$, $a(\sigma)=\psi(\delta(\sigma))$ and $T(\sigma)=u_{a(\sigma)}\cdot\delta(\sigma)$. Let $w\in U'$. The chord of $U$ through $w$ orthogonal to $u_{\psi(w)}$ has distance at most $r/2$ from $c$ and makes an angle at most $1/10$ with the direction orthogonal to $\nu$. So it meets the line through $c$ in the direction $\nu$ at a point $\delta(\sigma)$ with $|\sigma|\le r_*$, where \phantomsection\label{par:rstar}$r_*=r/(2\cos\frac1{10})<0.51r$. By Lemma~\ref{l:straight}, $P(w)=P(\delta(\sigma))$, $\psi(w)=a(\sigma)$ and $u_{\psi(w)}\cdot w=T(\sigma)$. Since $\sigma\mapsto P(\delta(\sigma))$ is a Lipschitz function, it suffices to show that \phantomsection\label{par:SigmaM}the set
+\[
+\Sigma_M=\bigl\{\sigma\in[-r_*,r_*]:|G_M(\sigma)|<M^{-2}\bigr\},\qquad G_M(\sigma)=T(\sigma)-b_M(a(\sigma)),
+\]
+has measure tending to zero.
+
+\emph{The function $a$ is of class $C^2$ on $[-r_*,r_*]$.} A chord is determined by two of its points. \phantomsection\label{par:nup}Let $\nu'=u'_{\psi(c)}$ and $\varrho=r/2$. The chord through $\delta(\sigma)$ meets the line $\{c+\tau\nu+\varrho\nu':\tau\in\mathbb R\}$ at a point with parameter $\tau=\tau(\sigma)$ satisfying $|\tau-\sigma|\le\varrho\tan\frac1{10}$. This point is in $U$, and
+\[
+P(c+\tau(\sigma)\nu+\varrho\nu')=P(\delta(\sigma)).
+\]
+Since $\nabla P\cdot\nu>0$ on $U$ and $P$ is of class $C^2$, the implicit function theorem shows that $\tau$ is of class $C^2$. The chord has the direction $\varrho\nu'+(\tau(\sigma)-\sigma)\nu$, so
+\[
+a(\sigma)=\psi(c)-\arctan\frac{\tau(\sigma)-\sigma}{\varrho}
+\]
+is of class $C^2$. \phantomsection\label{par:La}Let $L>0$ be a bound for $|a''|$ on $[-r_*,r_*]$. Since $U'$ meets $Q$ and $r\le1$, we have $|\delta(\sigma)|\le3$.
+
+\emph{Stationary normals.} \phantomsection\label{par:Zs}Let $Z$ be the set of $\sigma\in[-r_*,r_*]$ with $a'(\sigma)=0$. For $\sigma,\sigma'\in Z$ we have $|a(\sigma)-a(\sigma')|\le L|\sigma-\sigma'|^2$. We write
+\[
+T(\sigma)-T(\sigma')=(\sigma-\sigma')\,u_{a(\sigma)}\cdot\nu+(u_{a(\sigma)}-u_{a(\sigma')})\cdot\delta(\sigma')
+\]
+and use $u_{a(\sigma)}\cdot\nu\ge\cos\frac1{10}$ and the bound $2M|a(\sigma)-a(\sigma')|$ for the change of $b_M(a)$. This gives
+\[
+|G_M(\sigma)-G_M(\sigma')|\ge|\sigma-\sigma'|\bigl(\cos\tfrac1{10}-(3+2M)L|\sigma-\sigma'|\bigr).
+\]
+Divide $[-r_*,r_*]$ into at most $1+8(3+2M)L$ intervals of length at most $1/(4(3+2M)L)$. For $\sigma,\sigma'\in Z$ in the same interval the left side is at least $\frac12|\sigma-\sigma'|$. So the part of $Z\cap\Sigma_M$ in one interval has diameter at most $4M^{-2}$, and
+\[
+|Z\cap\Sigma_M|\le4M^{-2}\bigl(1+8(3+2M)L\bigr)\to0 .
+\]
+
+\emph{Turning normals.} \phantomsection\label{par:epsi}Let $\epsilon>0$. The set $\{a'\ne0\}$ is relatively open in $[-r_*,r_*]$, so it contains finitely many disjoint closed intervals which cover it up to a set of measure less than $\epsilon$. \phantomsection\label{par:Im}Let $I$ be one of them, and let $m\ge1$ be such that $|a'|\ge1/m$ on $I$. On $I$ we use $a$ as the variable, with range $a(I)$. Since
+\[
+T'(\sigma)=a'(\sigma)\,u'_{a(\sigma)}\cdot\delta(\sigma)+u_{a(\sigma)}\cdot\nu,
+\]
+we have $|dT/da|\le3+m$. \phantomsection\label{par:kappa}Let $0<\kappa<1$ and $M\kappa\ge3+m$. The set of $a\in a(I)$ with $|\cos Ma|<\kappa$ has measure at most
+\[
+\Bigl(\frac{|a(I)|M}{\pi}+1\Bigr)\frac{\pi\kappa}{M}=\kappa|a(I)|+\frac{\pi\kappa}M,
+\]
+because in each period of length $\pi/M$ the measure is $2\arcsin(\kappa)/M\le\pi\kappa/M$. On each component of the rest of $a(I)$ the derivative of $2\sin(Ma)$ has constant sign and absolute value at least $2M\kappa$, so the derivative of $T-b_M$ with respect to $a$ has constant sign and absolute value at least $M\kappa$. The set where $|T-b_M|<M^{-2}$ has measure at most $2M^{-3}\kappa^{-1}$ on each component, and there are at most $|a(I)|M/\pi+2$ components. Hence
+\[
+\limsup_{M\to\infty}|I\cap\Sigma_M|\le m\kappa|a(I)| .
+\]
+Since $\kappa$ is arbitrary, the left side is zero. Summing over the finitely many intervals $I$ we get $\limsup_M|\Sigma_M|\le\epsilon$, and $\epsilon$ is arbitrary.
+\end{proof}
+
+Figure~\ref{f:linespace} illustrates the lemma. For the family of lines through a point $p$ the function $T$ is $u_a\cdot p$, a slow sinusoid.
+
+\begin{figure}[t]\centering
+\input{figs/linespace}
+\caption{The space of lines $\{w:u_\varphi\cdot w=s\}$ with coordinates $(\varphi,s)$. Lines which meet $Q$ lie in the shaded strip. The solid curve is the family $s=2\sin(M\varphi)$, here with $M=9$. The dashed line is a family of parallel lines and the dotted curve the family of lines through a point. Each of them is close to the solid curve only on a small set of parameters.}\label{f:linespace}
+\end{figure}
+
+\section{The rotation step}\label{s:finite}
+\leavevmode\phantomsection\label{par:square}%
+All squares are closed and nondegenerate, with arbitrary orientation. A \emph{mosaic} is a nonempty finite union of squares contained in $Q$, given together with these squares, and $\operatorname{int}$ denotes the interior.
+
+\leavevmode\phantomsection\label{par:T}%
+A \emph{curved family} $\mathcal T$ is a nonempty set of triples $(D,g,s)$, where $D$ runs through finitely many closed discs in $\operatorname{int}Q$, and for each of these discs the pairs $(g,s)$ with $(D,g,s)\in\mathcal T$ form a compact subset of $\mathcal P(D,n)\times\mathbb R$ for some $n$. A mosaic $S$ \emph{carries} $\mathcal T$ if for every $(D,g,s)\in\mathcal T$ there is
+\begin{equation}\label{e:carry}
+z\in\operatorname{int}S\cap\operatorname{int}D\quad\text{with}\quad g(z)=s .
+\end{equation}
+
+\begin{proposition}\label{p:finite}
+\phantomsection\label{par:eta}Suppose that the mosaic $S$ carries the curved family $\mathcal T$, and let $j\ge1$ and $0<\eta<1$. \phantomsection\label{par:W}Then there are an odd integer $M\ge j$ and a mosaic $W\subset\operatorname{int}S$ such that
+\begin{enumerate}
+\item[\textup{(1)}] for every $(D,g,s)\in\mathcal T$ \phantomsection\label{par:qsq}one of the squares $q$ of $W$ satisfies $q\subset\operatorname{int}D$ and $s\in\operatorname{int}g(q)$;
+\item[\textup{(2)}] $|P(W\cap U')\setminus E_M(U,P)|<\eta$ for every straight pair $(U,P)$ of order $j$.
+\end{enumerate}
+\end{proposition}
+
+The proof takes the rest of this section.
+
+\subsection{Choice of the points}
+\leavevmode\phantomsection\label{par:M}%
+Let $(D,g,s)\in\mathcal T$. We apply Lemma~\ref{l:arc} with $G=\operatorname{int}S\cap\operatorname{int}D$ and a point $\hat z$ as in \eqref{e:carry}. By compactness finitely many of the neighbourhoods obtained cover $\mathcal T$. Let $\lambda_0>0$ be the smallest length of the corresponding finitely many intervals $\Phi$, and choose an odd integer
+\[
+M\ge\max\{j,\ 2\pi/\lambda_0\}.
+\]
+Then $b=b_M$ takes both values $2$ and $-2$ on each of the intervals $\Phi$. For $(D,g,s)\in\mathcal T$ let $Y$ be the arc given by Lemma~\ref{l:arc}, with the continuous angle $\psi$ of $\nabla g$ on it. On $Y$ the function $u_{\psi(z)}\cdot z-b(\psi(z))$ is continuous. Since $|u_{\psi(z)}\cdot z|\le\sqrt2<2$, it takes values of both signs. So there are $z\in Y$ and $\theta=\psi(z)$ with
+\begin{equation}\label{e:point}
+g(z)=s,\qquad\nabla g(z)=|\nabla g(z)|u_\theta,\qquad u_\theta\cdot z=b(\theta).
+\end{equation}
+
+\leavevmode\phantomsection\label{par:ball}%
+By continuity there are $\alpha\in(0,\pi/4)$ and an open disc $B$ with centre $z$, whose closure lies in $\operatorname{int}S\cap\operatorname{int}D$, such that
+\begin{equation}\label{e:protected}
+|u_\varphi\cdot w-b(\varphi)|<M^{-2}\qquad(w\in B,\ |\varphi-\theta|\le\alpha).
+\end{equation}
+By \eqref{e:odd} this remains true if $|\varphi-\theta|\le\alpha$ modulo $\pi$. \phantomsection\label{par:beta}We shall turn a segment through the directions $u_\beta$ with
+\begin{equation}\label{e:sweep}
+\theta-\frac\pi2+\frac\alpha2\ \le\ \beta\ \le\ \theta+\frac\pi2-\frac\alpha2,
+\end{equation}
+see Figure~\ref{f:sweep}. For these $\beta$ we have $\nabla g(z)\cdot u_\beta\ge|\nabla g(z)|\sin(\alpha/2)>0$. So, after making $B$ smaller, \phantomsection\label{par:c0}there are constants $0<c_0\le C_0$ and a neighbourhood of $g$ in $\mathcal P(D,n)$ such that for all $g'$ in this neighbourhood, all $w\in B$ and all $\beta$ in \eqref{e:sweep}
+\begin{equation}\label{e:deriv}
+\nabla g'(w)\cdot u_\beta\ge c_0,\qquad|\nabla g'(w)|\le C_0 .
+\end{equation}
+
+\leavevmode\phantomsection\label{par:J}%
+Take a segment $\Gamma_0\subset B$ with midpoint $z$ in the first direction of \eqref{e:sweep}. The values of $g$ at its endpoints lie strictly on the two sides of $s$. The same is true, with the same segment, for all $(g',s')$ in a neighbourhood of $(g,s)$. We cover $\mathcal T$ by finitely many such neighbourhoods. Let $J$ be their number. Each of them comes with its own $z,\theta,\alpha,B,c_0,C_0$ and $\Gamma_0$, and every triple in $\mathcal T$ is assigned to one of them.
+
+\begin{figure}[t]\centering
+\input{figs/sweep}
+\caption{The directions $u_\beta$ through which a segment at $z$ is turned. All of them make an acute angle with $\nabla g(z)$, and a sector of opening $\alpha/2$ on both sides of the level direction is left out.}\label{f:sweep}
+\end{figure}
+
+\subsection{Turning a segment}
+\leavevmode\phantomsection\label{par:H0}%
+Consider one of the $J$ discs $B$. Let $L_0$ be the length of $\Gamma_0$, choose $H_0>C_0/c_0$ and put $\Lambda=L_0e^{\pi H_0}$. Put $\omega=\eta/J$. Choose $\Delta>0$ and $a_0\in(0,1/(8j))$ with
+\begin{equation}\label{e:small}
+j\Lambda(\Delta+ja_0)<\frac\omega2,\qquad ja_0<\frac\alpha2,
+\end{equation}
+\phantomsection\label{par:stages}and a finite increasing sequence of angles $\beta_i$, $0\le i\le m$, from the first to the last angle of \eqref{e:sweep} with gaps less than $\Delta$. Cut $\Gamma_0$ into pieces so short that the $k$-th piece is contained in an open disc $B^k\subset B$ with centre $c_k$ and radius less than $a_0$, for every $k$. These small discs may overlap.
+
+At stage $0$ the pieces have direction $u_{\beta_0}$. Suppose that at stage $i$ we have finitely many segments in the direction $u_{\beta_i}$. We cut them into shorter segments. \phantomsection\label{par:ell}A segment with midpoint $w$ and half-length $\ell$ is then replaced by the segment with midpoint $w$, direction $u_{\beta_{i+1}}$ and half-length $\ell(1+H_0\delta)$, where $\delta=\beta_{i+1}-\beta_i$ (Figure~\ref{f:step}). Each segment keeps the number $k$ of the piece from which it comes.
+
+\begin{figure}[t]\centering
+\input{figs/step}
+\caption{One stage. The segment is cut into short pieces, and each piece is turned about its midpoint and made slightly longer. For a function $g$ increasing along all directions of the sweep the image of a new segment contains the image of the piece which it replaces.}\label{f:step}
+\end{figure}
+
+\emph{Images are kept.} Let $(D,g,s)$ be assigned to $B$. Turning alone moves an endpoint by at most $\ell\delta$, so it changes the value of $g$ there by at most $C_0\ell\delta$. The extension then raises the value at the positive end, and lowers it at the negative end, by at least $c_0H_0\ell\delta>C_0\ell\delta$. So the image under $g$ of the new segment contains the image of the old one. Therefore the image of the union of all segments does not lose any value during the process, as long as all segments stay in $B$.
+
+\emph{The total length} of all segments at any stage is at most
+\[
+L_0\prod_i\bigl(1+H_0(\beta_{i+1}-\beta_i)\bigr)\le L_0e^{\pi H_0}=\Lambda,
+\]
+no matter how finely we cut.
+
+\emph{Later stages stay close to earlier ones.} \phantomsection\label{par:ni}Suppose that at stage $i$ there are $n_i$ segments. We choose $r_i>0$ with
+\begin{equation}\label{e:ri}
+2jn_ir_i<\frac{\omega}{2^{i+2}},
+\end{equation}
+and so small that the closed $r_i$-neighbourhood of every segment that comes from the $k$-th piece lies in $B^k$. We require that from now on every segment that comes from a segment $I$ of stage $i$ stays in the open $r_i$-neighbourhood of $I$ (Figure~\ref{f:nested}). This can be done. When a segment of half-length $\ell$ is replaced, all points move by at most $(1+H_0)\ell\delta$, and $\ell$ can be made as small as we like by cutting. The finitely many segments present at stage $i$ are compact and lie in the open sets prescribed at the stages up to $i$. So they have positive distance from the complements of these sets.
+
+\begin{figure}[t]\centering
+\input{figs/nested}
+\caption{The segments of a later stage stay in a thin neighbourhood of the segment (dashed) from which they come, so the estimate for the image of that neighbourhood remains valid.}\label{f:nested}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:Gamma}%
+\phantomsection\label{par:laststage}Let $\Gamma$ be the union of the segments at the last stage $m$. Figure~\ref{f:stages} shows a coarse version of the process. Finally we cover the segments by the interiors of finitely many squares. We choose the squares so small that those covering a segment of the last stage lie in the $r_i$-neighbourhood of the segment $I$ of stage $i$ from which it comes, for every $i\le m$. \phantomsection\label{par:WBk}Let $W_{B,k}$ be the union of the squares which cover the segments coming from the $k$-th piece for the disc $B$. Then $W_{B,k}\subset B^k$. The mosaic $W$ consists of the squares of all sets $W_{B,k}$, for all $J$ discs $B$ and all $k$. It is contained in $\operatorname{int}S$.
+
+\begin{figure}[t]\centering
+\input{figs/stages}
+\caption{Four stages with large steps, drawn with five pieces at each step. In the proof the angles change little from one stage to the next, and the pieces become much shorter.}\label{f:stages}
+\end{figure}
+
+\subsection{Proof of Proposition~\ref{p:finite}}
+(1) Let $(D,g,s)\in\mathcal T$ be assigned to a disc $B$. The value $s$ lies in $g(\Gamma_0)$, hence in $g(\Gamma)$. So there is $z'\in\Gamma$ with $g(z')=s$, and $z'$ is an interior point of one of the squares $q\subset B\subset\operatorname{int}D$. As $\nabla g(z')\ne0$, the number $s$ is an interior point of $g(q)$.
+
+(2) Let $(U,P)$ be a straight pair of order $j$ and let $\psi$ be the angle of $\nabla P$. Consider one of the sets $W_{B,k}$, and suppose that it meets $U'$. The radius of $B^k$ is less than $1/(8j)\le r/8$, so $B^k\subset U$. By \eqref{e:pair}
+\begin{equation}\label{e:osc}
+|\psi(w)-\psi(c_k)|\le ja_0\qquad(w\in B^k).
+\end{equation}
+
+\emph{First case:} $\psi(c_k)$ differs from $\theta$ by at most $\alpha/2$ modulo $\pi$. By \eqref{e:osc} and \eqref{e:small} the angle $\psi(w)$ differs from $\theta$ by at most $\alpha$ modulo $\pi$ for $w\in B^k$. So \eqref{e:protected} gives $|u_{\psi(w)}\cdot w-b(\psi(w))|<M^{-2}$, and $P(W_{B,k}\cap U')\subset E_M(U,P)$.
+
+\emph{Second case:} $\psi(c_k)$ differs from $\theta$ by more than $\alpha/2$ modulo $\pi$. Then the level direction $\psi(c_k)+\pi/2$ has a representative modulo $\pi$ in the interval \eqref{e:sweep}, and there is a stage $i=i(k)$ with $|\beta_i-\psi(c_k)-\pi/2|\le\Delta$ modulo $\pi$. By \eqref{e:osc} we have for $w\in B^k$
+\[
+|\nabla P(w)\cdot u_{\beta_i}|\le j\,|\cos(\psi(w)-\beta_i)|\le j(\Delta+ja_0).
+\]
+So a segment $I$ of stage $i$ in $B^k$ has an image of length at most $j(\Delta+ja_0)|I|$ under $P$, where $|I|$ is the length of $I$, and the image of its $r_i$-neighbourhood is contained in an interval longer by $2jr_i$. The set $W_{B,k}$ is covered by the $r_i$-neighbourhoods of the segments of stage $i$ that come from the $k$-th piece. \phantomsection\label{par:Lk}Let $\Lambda_k$ be $e^{\pi H_0}$ times the length of the $k$-th piece, and $n_{i,k}$ the number of segments of stage $i$ that come from it. We get
+\[
+|P(W_{B,k})|\le j(\Delta+ja_0)\Lambda_k+2jn_{i,k}r_i,\qquad i=i(k).
+\]
+We sum over all $k$ of the second case. Since $\sum_k\Lambda_k=\Lambda$, the first terms give less than $\omega/2$ by \eqref{e:small}. The pieces with the same stage $i(k)=i$ have together at most $n_i$ segments at that stage, so by \eqref{e:ri} the second terms give at most $\sum_i\omega2^{-i-2}\le\omega/2$. Finally we sum over the $J$ discs $B$ and obtain less than $J\omega=\eta$ for the measure of the union of all the sets $P(W_{B,k}\cap U')$ of the second case. This proves (2) and Proposition~\ref{p:finite}. Figure~\ref{f:shadow} shows the reason for the estimate in the second case. \qed
+
+\begin{figure}[t]\centering
+\input{figs/shadow}
+\caption{The segments of one stage and their images along two families of parallel lines (dotted). Along the direction of the segments, on the left, the image is short. In another direction, on the right, it is long; that direction is dealt with at another stage.}\label{f:shadow}
+\end{figure}
+
+\section{Networks}\label{s:net}
+The number of squares in $W$ is not controlled in terms of their size. The next lemma replaces $W$ by a set which can be covered economically at all small scales.
+
+\begin{lemma}\label{l:net}
+Let $W$ be a mosaic and $\mathcal T$ a curved family for which \textup{(1)} of Proposition~\ref{p:finite} holds. \phantomsection\label{par:A0}There is a constant $A_0$ such that for all sufficiently small $t>0$ there is a mosaic $V\subset\operatorname{int}W$ which consists of at most $A_0/t$ squares of diameter $t$ and which carries $\mathcal T$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{par:Gq}For $(D,g,s)\in\mathcal T$ and a square $q$ of $W$ with $q\subset\operatorname{int}D$ define the number $G_q(D,g,s)$ by
+\[
+G_q(D,g,s)=\min\bigl\{s-\min_qg,\ \max_qg-s\bigr\}.
+\]
+It depends continuously on $(g,s)$, and by (1) the maximum of $G_q(D,g,s)$ over the squares $q\subset\operatorname{int}D$ of $W$ is positive for every triple in $\mathcal T$. \phantomsection\label{par:gamma}By compactness it is at least a number $\gamma>0$. The functions $g$ occurring in $\mathcal T$ have a common Lipschitz constant $L_1$. \phantomsection\label{par:spacing}Choose $a>0$ with $L_1a<\gamma$, and in each square $q$ of $W$ a finite set of interior points, including the centre, which comes within distance $a$ of every point of $q$. Join these points to the centre of $q$ by segments, \phantomsection\label{par:Yq}and let $Y_q$ be the union of these segments (Figure~\ref{f:network}). It is a compact connected subset of $\operatorname{int}q$.
+
+Let $(D,g,s)\in\mathcal T$ and let $q\subset\operatorname{int}D$ be a square with $G_q(D,g,s)\ge\gamma$. The interval $g(Y_q)$ contains points below $\min_qg+\gamma\le s$ and above $\max_qg-\gamma\ge s$. So there is $z\in Y_q$ with $g(z)=s$.
+
+\phantomsection\label{par:J1}Let $J_1$ be the number and $L_2$ the total length of all the segments in the networks $Y_q$. Place squares of diameter $t$ with centres on each segment, at both ends and at distances at most $t/2$. Every point of the segment is within $t/4$ of a centre, and the distance from the centre of such a square to its boundary is $t/(2\sqrt2)>t/4$. So the interiors of the squares cover the segments. A segment of length $l$ needs at most $2+2l/t$ squares, so for $t\le1$ their number is at most $2J_1+2L_2/t\le(2J_1+2L_2)/t$. For small $t$ they lie in $\operatorname{int}W$. Let $V$ be their union and $A_0=2J_1+2L_2$.
+\end{proof}
+
+\begin{figure}[t]\centering
+\input{figs/network}
+\caption{Left: the network $Y_q$ in a square $q$. It is connected and comes close to every point of $q$, so its image under a function is an interval nearly as long as the image of $q$. Right: a segment covered by squares of equal size, whose number is of the order of the length divided by the diameter.}\label{f:network}
+\end{figure}
+
+\section{Proof of the theorems}\label{s:proof}
+\subsection{Squared distances}
+\begin{lemma}\label{l:dist}
+\phantomsection\label{par:Xi}Let $G\subset\operatorname{int}Q$ be open and let $\Xi$ be a nonempty compact set of pairs $(p,s)$ with $p\in\mathbb R^2$ and $s>0$, such that for each of them there is $z\in G$ with $D_p(z)=s$. Then there is a curved family $\mathcal T$, carried by every mosaic $S$ with $G\subset\operatorname{int}S$, such that for every $(p,s)\in\Xi$ it contains a triple $(D,D_p|_D,s)$.
+\end{lemma}
+\begin{proof}
+Let $(p,s)\in\Xi$ and $z\in G$ with $D_p(z)=s$. Since $s>0$, $z\ne p$. Let $D\subset G$ be a closed disc with centre $z$ which does not contain $p$. For $w,w'\in D$ and $p'$ close to $p$, writing $N(w)=(w-p')/|w-p'|$, we have
+\[
+|w-w'|\le\bigl||w-p'|-|w'-p'|\bigr|+|w-p'|\,|N(w)-N(w')|,
+\]
+and the first term on the right is $|D_{p'}(w)-D_{p'}(w')|/(|w-p'|+|w'-p'|)$. Hence there is $n$ with $D_{p'}|_D\in\mathcal P(D,n)$ for all $p'$ in a closed neighbourhood of $p$, and if $(p',s')$ is close to $(p,s)$, then $D_{p'}$ takes the value $s'$ in $\operatorname{int}D$. So $(p,s)$ has a closed neighbourhood on which both hold. Finitely many of these neighbourhoods cover $\Xi$, and the corresponding triples $(D,D_{p'}|_D,s')$ with $(p',s')\in\Xi$ form the family $\mathcal T$.
+\end{proof}
+
+\subsection{Construction}
+\leavevmode\phantomsection\label{par:T0}%
+Assume (i), and let $R_0$ and $\varepsilon$ be given. Let $S_0=Q$, and let $\mathcal T_0$ be the curved family given by Lemma~\ref{l:dist} for $G=\operatorname{int}Q$ and
+\[
+\Xi=\bigl\{(p,s):|p|\le R_0,\ \min_QF_p+\varepsilon\le\sqrt s\le\max_QF_p-\varepsilon\bigr\}.
+\]
+The lemma applies: for $(p,s)\in\Xi$ the number $s>0$ lies strictly between the minimum and the maximum of $D_p$ on $Q$, so it is a value of $D_p$ on the connected set $\operatorname{int}Q$. The set $\Xi$ is compact, and it contains pairs with $p=0$, since $\max_QF_0-\min_QF_0=\sqrt2>2\varepsilon$.
+
+\leavevmode\phantomsection\label{par:Di}%
+Let $D_i$, $i=1,2,\dots$, be the closed discs in $\operatorname{int}Q$ with rational radii and rational coordinates of the centres.
+
+\leavevmode\phantomsection\label{par:Sj}%
+We construct mosaics $S_0\supset S_1\supset\cdots$ and curved families $\mathcal T_0\subset\mathcal T_1\subset\cdots$ such that $S_j$ carries $\mathcal T_j$. Let $j\ge1$ and suppose that $S_{j-1}$ and $\mathcal T_{j-1}$ have been constructed.
+
+\emph{New triples for curved levels.} Consider all pairs of a disc $D_i$ with $i\le j$ and a square $q$ of $S_{j-1}$ with $q\subset\operatorname{int}D_i$. Let $g\in\mathcal P(D_i,j)$. Since $\nabla g\ne0$, $g$ is not constant on $\operatorname{int}q$. So there are a closed nondegenerate interval $I$ and a closed neighbourhood of $g$ in $\mathcal P(D_i,j)$ such that every function in this neighbourhood takes every value of $I$ in $\operatorname{int}q$. \phantomsection\label{par:Ni}Finitely many of these neighbourhoods $\mathcal N_1,\dots,\mathcal N_l$, with intervals $I_1,\dots,I_l$, cover the compact set $\mathcal P(D_i,j)$. Let $\mathcal T_j'$ be the set of all triples $(D_i,g,s)$ with $g\in\mathcal N_\iota$ and $s\in I_\iota$ for some $\iota\le l$, taken for all pairs $D_i$, $q$ as above. There are finitely many such pairs, and if there are none, $\mathcal T_j'$ is empty.
+
+\emph{New triples for circles.} \phantomsection\label{par:zj}Let $e_1=(1,0)$, and choose $z_j$ and $d_j>0$ such that the closed disc with centre $z_j$ and radius $d_j$ lies in $\operatorname{int}S_{j-1}$. Let $\mathcal T_j''$ be the curved family given by Lemma~\ref{l:dist} for $G=\operatorname{int}S_{j-1}$ and
+\begin{equation}\label{e:circles}
+\Xi=\bigl\{(p,\varrho^2):\tfrac1j\le\varrho\le j,\ |p-(z_j+\varrho e_1)|\le d_j\bigr\}.
+\end{equation}
+The lemma applies, because the point $z=p-\varrho e_1$ is in the disc and $D_p(z)=\varrho^2$ (Figure~\ref{f:circles}).
+
+\begin{figure}[t]\centering
+\input{figs/circles}
+\caption{The pairs in \eqref{e:circles}. For every centre $p$ in the disc on the right the circle of radius $\varrho$ about $p$ meets the disc about $z_j$, which lies in the interior of $S_{j-1}$.}\label{f:circles}
+\end{figure}
+
+The curved family $\mathcal T_j=\mathcal T_{j-1}\cup\mathcal T_j'\cup\mathcal T_j''$ is carried by $S_{j-1}$. We apply Proposition~\ref{p:finite} to $S_{j-1}$, $\mathcal T_j$ and the order $j$ with $\eta=2^{-j}$, and then Lemma~\ref{l:net} to the mosaic $W$ obtained. \phantomsection\label{par:Aj}Let $M_j$ be the odd integer of the proposition and $A_j$ the constant of the lemma. We choose $t_j\le2^{-j}$ so small that the lemma applies and
+\begin{equation}\label{e:scale}
+A_j\,\frac{h(t_j)}{t_j}<2^{-j},\qquad A_j\,t_j^{1/j}<1 .
+\end{equation}
+This is possible by (i), because $A_j$ does not depend on $t_j$ and the second inequality holds for all small $t_j$. Let $S_j$ be the mosaic $V$ of Lemma~\ref{l:net} for $t=t_j$. It carries $\mathcal T_j$, and
+\begin{gather}
+|P(S_j\cap U')|<2^{-j}+|E_{M_j}(U,P)|\quad\text{for every straight pair }(U,P)\text{ of order }j,\label{e:null}\\
+N_{t_j}(S_j)\le A_j/t_j .\label{e:cover}
+\end{gather}
+
+For a list of gauges, choose a sequence of indices in which every index occurs infinitely often and use in \eqref{e:scale} at step $j$ the gauge with the $j$-th index of the sequence.
+
+\leavevmode\phantomsection\label{par:K}%
+Put $K=\bigcap_jS_j$, a nonempty compact subset of $\operatorname{int}Q$. If $(D,g,s)\in\mathcal T_i$, then $g$ takes the value $s$ on $S_j\cap D$ for every $j\ge i$. The sets $\{z\in S_j\cap D:g(z)=s\}$ are compact, nonempty and decreasing in $j$, so they have a common point. Hence
+\begin{equation}\label{e:kept}
+s\in g(K\cap D)\qquad\text{for all }(D,g,s)\in\bigcup_i\mathcal T_i .
+\end{equation}
+Figure~\ref{f:witness} shows the mechanism.
+
+\begin{figure}[t]\centering
+\input{figs/witness}
+\caption{The level $g=s$ and the squares of the next mosaic. At each step the level contains an interior point of the mosaic. The point itself changes from step to step, and a limit point lies in $K$.}\label{f:witness}
+\end{figure}
+
+\subsection{Images with interior}
+Property (c) follows from \eqref{e:kept} and the definition of $\mathcal T_0$.
+
+\emph{Property \textup{(b)}.} Let $f\in C^2(O)$, $x\in K\cap O$ and $C_f(x)\ne0$. By Lemma~\ref{l:class} there are $i$ and $n$ with $x\in\operatorname{int}D_i$, $D_i\subset O$ and $f\in\mathcal P(D_i,n)$. Let $j\ge\max\{i,n\}$ be so large that $t_{j-1}$ is less than the distance from $x$ to the boundary of $D_i$. The point $x$ lies in a square $q$ of $S_{j-1}$, and $q\subset\operatorname{int}D_i$. So $f$ is in one of the neighbourhoods $\mathcal N_\iota$ for the pair $D_i$, $q$, and by \eqref{e:kept} $f(K\cap D_i)$ contains the interval $I_\iota$. Here $D_i$ can be taken in any given neighbourhood of $x$, so $f(x)$ is in the closure of the interior of $f(K\cap O)$.
+
+\emph{Theorem~\textup{\ref{t:more}(1)}.} Let $|p_0|\le R$. Since $F_0(K)$ is infinite by (c), $K$ contains a point $x\ne p_0$. As in the proof of Lemma~\ref{l:dist} there are $i$, $n$ with $x\in\operatorname{int}D_i$ and $D_p|_{D_i}\in\mathcal P(D_i,n)$ for all $p$ in a neighbourhood of $p_0$. With $j$ and $q$ as in the proof of (b), each of the sets $D_p(K)$ for these $p$ contains one of finitely many nondegenerate intervals. By compactness of the disc $|p|\le R$ the sets $D_p(K)$, $|p|\le R$, contain intervals of a common positive length. The function $s\mapsto\sqrt s$ has a derivative at least $1/(2(R+\sqrt2))$ on $(0,(R+\sqrt2)^2]$, so the same is true for $F_p(K)$.
+
+\emph{Theorem~\textup{\ref{t:more}(2)}.} Let $j\ge1$, $1/j\le\varrho\le j$ and $|p-(z_j+\varrho e_1)|\le d_j$. By \eqref{e:circles} and \eqref{e:kept} there is $z\in K$ with $|z-p|=\varrho$, that is, $p\in K+\varrho S^1$. So $K+\varrho S^1$ contains a disc of radius $d_j$.
+
+\subsection{Images of length zero}\label{ss:null}
+Let $f\in C^2(O)$ have straight levels. The set of critical values of $f$ has measure zero by Sard's theorem \cite{Sard}. Let $w\in K\cap O$ be a regular point of $f$. If $U$ is a sufficiently small open disc with centre $w$ and $P$ is the restriction of $f$ to $U$, then $(U,P)$ is a straight pair of some order. By Lindel\"of's theorem the regular points of $f$ in $K\cap O$ are covered by countably many of the corresponding discs $U'$. Let $(U,P)$ be one of these pairs, of order $j_0$. It is of order $j$ for all $j\ge j_0$, and \eqref{e:null} gives
+\[
+|f(K\cap U')|\le|P(S_j\cap U')|<2^{-j}+|E_{M_j}(U,P)|\qquad(j\ge j_0).
+\]
+Since $M_j\ge j$, the right side tends to zero as $j\to\infty$ by Lemma~\ref{l:lines}. So $|f(K\cap U')|=0$, and therefore $|f(K\cap O)|=0$. This is property (a).
+
+\subsection{Size}
+By \eqref{e:cover} and \eqref{e:scale},
+\begin{equation}\label{e:size}
+N_{t_j}(K)h(t_j)<2^{-j},\qquad N_{t_j}(K)<t_j^{-1-1/j}.
+\end{equation}
+For a list of gauges the first inequality holds for the gauge used at step $j$, and each gauge is used infinitely often. Hence $\liminf_{t\downarrow0}N_t(K)h(t)=0$ and $\mathcal H^h(K)=0$. The second inequality gives $\underline\dim_{\mathrm B}K\le1$ and hence $\dim_{\mathrm H}K\le1$. The function $F_0$ has Lipschitz constant one and $|F_0(K)|>0$, so $\mathcal H^1(K)>0$ and both dimensions are at least one. This proves (d), and (i) implies (ii). The proof of Theorem~\ref{t:more} is also complete.
+
+\subsection{Necessity}
+In (ii) the set $E=K$ and the pin $p=0$ satisfy (iii), so (ii) implies (iii). \phantomsection\label{par:c1}Suppose that (i) fails. Then there are $c_1>0$ and $t_0>0$ with $h(t)\ge c_1t$ for $0<t<t_0$. Let $E$ be bounded, $p\in\mathbb R^2$, and let $E\subset\bigcup_iE_i$ with $\operatorname{diam}E_i<t_0$. Then
+\[
+|F_p(E)|\le\sum_i\operatorname{diam}F_p(E_i)\le\sum_i\operatorname{diam}E_i\le c_1^{-1}\sum_ih(\operatorname{diam}E_i),
+\]
+so $|F_p(E)|\le c_1^{-1}\mathcal H^h(E)$ and (iii) fails. This proves Theorem~\ref{t:main}. \qed
+
+\subsection{Curves and analytic functions}
+\begin{lemma}\label{l:curve}
+Let $K\subset\mathbb R^2$ be compact with $|u\cdot K|=0$ for every unit vector $u$. Then $K$ meets every rectifiable curve in a set of length zero.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{par:curve}Let $\gamma:[0,L]\to\mathbb R^2$ be a rectifiable curve parametrized by arclength and $Z=\gamma^{-1}(K)$. Let $[a,b]\subset[0,L]$, and let $u$ be a unit vector in the direction of $\gamma(b)-\gamma(a)$, or any unit vector if this difference is zero. The projection $u\cdot\gamma([a,b])$ contains an interval of length $|\gamma(b)-\gamma(a)|$. The part coming from $Z$ is null, since it lies in $u\cdot K$, and the rest has measure at most $|[a,b]\setminus Z|$. Hence $|\gamma(b)-\gamma(a)|\le|[a,b]\setminus Z|$. Summing over partitions of $[0,L]$ we get $L\le L-|Z|$. So $|Z|=0$ and $\mathcal H^1(K\cap\gamma([0,L]))=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:list}]
+(1) The levels of $f(z)=u\cdot z$ are straight. (2) Near every point $w\ne c$ the angle of $z-c$ is a smooth function whose levels lie on lines through $c$. Countably many of the corresponding open sets cover $\mathbb R^2\setminus\{c\}$, and (a) applies to each. (3) The function $f(z)=|A(z-p)|^2$ has the Hessian matrix $2A^{\mathsf T}A$, and its levels are ellipses with centre $p$, so $C_f\ne0$ except at $p$. The set $K$ contains points other than $p$. By (b) $f(K)$ contains an interval, and so does its image under the square root.
+
+(4) The first statement is contained in (a). Suppose that $C_f$ is not identically zero. \phantomsection\label{par:zeroorder}Near a zero of order $m$ of the analytic function $C_f$, some partial derivative of $C_f$ of order $m-1$ has a nonzero gradient and vanishes at all zeros of order $m$. So these zeros lie on a smooth arc near the point, and all zeros of $C_f$ on $Q$ lie on countably many arcs of finite length. If $C_f$ were zero on $K$, then $\mathcal H^1(K)=0$ by (1) and Lemma~\ref{l:curve}, which contradicts (c). So there is $x\in K$ with $C_f(x)\ne0$, and (b) applies. (5) This is Lemma~\ref{l:poly} together with (4).
+\end{proof}
+
+\section{Two limits of the construction}\label{s:limits}
+\subsection{\texorpdfstring{Sets of $\sigma$-finite length}{Sets of sigma-finite length}}
+\begin{proposition}\label{p:sigma}
+Let $K\subset\mathbb R^2$ be compact with $|u\cdot K|=0$ for every unit vector $u$, and suppose that $\mathcal H^1$ is $\sigma$-finite on $K$. Then $|F_p(K)|=0$ for almost every $p\in\mathbb R^2$.
+\end{proposition}
+So the sets of Theorem~\ref{t:main} do not have $\sigma$-finite length.
+\begin{proof}
+If $\dim_{\mathrm H}K<1$, then $\mathcal H^1(K)=0$ and all sets $F_p(K)$ are null. Let $\dim_{\mathrm H}K=1$. By Lemma~\ref{l:curve} $K$ meets every rectifiable curve in length zero. For $r>0$, Theorem~2.3 of Simon and Taylor \cite{ST1}, applied to $K$ and the circle $rS^1$, shows that $K+rS^1$ has area zero. The set $\{(p,r):r\in F_p(K)\}$ is closed, and its section at height $r$ is $K+rS^1$. By Fubini's theorem $|F_p(K)|=0$ for almost every $p$.
+\end{proof}
+
+\subsection{Different gauges need different scales}
+In the last statement of Theorem~\ref{t:more} the scales may depend on the gauge. This cannot be avoided.
+\begin{proposition}\label{p:two}
+\phantomsection\label{par:h12}There are continuous gauges $h_1$ and $h_2$ satisfying \textup{(i)} such that for every bounded $E\subset\mathbb R^2$ and every $p$
+\[
+N_t(E)h_1(t)+N_t(E)h_2(t)\ge|F_p(E)|\qquad(0<t\le1/4).
+\]
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{par:rk}%
+Let $r_k=2^{-2^k}$ for $k\ge1$, so that $r_{k+1}=r_k^2$. Put $h_1(r_k)=r_{k+1}$ and $h_2(r_k)=r_k$ if $k$ is even, and $h_1(r_k)=r_k$ and $h_2(r_k)=r_{k+1}$ if $k$ is odd. Let both functions be linear between consecutive points $r_k$, zero at $0$, and constant on $[1/4,\infty)$ (Figure~\ref{f:gauges}). They are continuous and nondecreasing, and each satisfies (i), since $h_i(r_k)/r_k=r_k$ for every second $k$. We have $h_1+h_2\ge t$ at the points $r_k$, hence for all $t\in(0,1/4]$. Finally $N_t(E)t\ge|F_p(E)|$, because $F_p$ has Lipschitz constant one.
+\end{proof}
+
+\begin{figure}[t]\centering
+\input{figs/gauges}
+\caption{The two gauges of Proposition~\ref{p:two}, one solid and one dashed. The horizontal coordinate is $\log_2\log_2(1/t)$, so that the point $r_k$ is at $k$. The dotted line is the gauge $h(t)=t$. At every scale one of the two gauges is at least $t/2$.}\label{f:gauges}
+\end{figure}
+
+\section{Open problems}\label{s:questions}
+\begin{enumerate}
+\item Can $K$ be chosen so that $|f(K\cap O)|=0$ for all functions $f$ of class $C^1$ whose level curves are straight near every regular point? In Lemma~\ref{l:lines} the angle $a$ is as smooth as $f$, and the estimate on the set $a'=0$ uses a bound for $a''$. For a function of class $C^1$ no rate is available there, and the critical values need a separate argument.
+\item Is there a set with the properties (a) and (b) whose upper box dimension is one? By \eqref{e:cover} the covering numbers are controlled at the scales $t_j$. Between $t_{j+1}$ and $t_j$ the number of segments used in Proposition~\ref{p:finite} enters, and it is not estimated.
+\item How fast can the lengths of the projections of the $t$-neighbourhood of $K$ tend to zero as $t\to0$, if all pinned distance sets with $|p|\le R_0$ are to contain an interval of a fixed length? An answer needs bounds for the number $J$ of discs in Section~\ref{s:finite} in terms of $j$, where only compactness is used.
+\item What is the analogue in $\mathbb R^3$ for functions whose level surfaces are planes, cylinders, or surfaces of nonzero Gauss curvature? A rotating disc would replace the rotating segment. The directions then form a two-dimensional set, and the sweep \eqref{e:sweep} is no longer a path along which images can only grow.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas} is available online.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper are at \url{https://github.com/yspennstate/straight-and-curved-levels}, with the program that draws the figures. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex (GPT-6.3 Astra) agents proposed the gauge criterion and proved it for null orthogonal projections and for pinned distance sets and polynomial images of positive length. The oscillating family of lines, the rotation of segments and the networks of Section~\ref{s:net} are from that proof. A Claude Sonnet 5.6 (Anthropic) agent checked that proof and proved that the images contain intervals. A Claude Opus 5.6 (Anthropic) agent extended the theorem on null images from linear functions to families of straight lines, wrote the paper and drew the figures. A Codex agent, separate from the writer, proposed the arguments for functions of class $C^2$ in Lemma~\ref{l:lines} (stationary normals) and for the classes $\mathcal P(D,n)$. The Claude Opus 5.6 agent checked these arguments and wrote their proofs.
+
+The method of Venetian blinds goes back to Davies \cite{Davies} and is developed for curves in \cite{CMT} and \cite{CFMMT}. Proposition~\ref{p:sigma} rests on a theorem of Simon and Taylor \cite{ST1}. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{CFMMT} \raggedright A.~Chang, R.~Fraser, A.~McDonald, M.~Meyer and K.~Taylor, \emph{Prescribed projections for a general class of maps and efficient covering by variable plane curves}, preprint, 2026. \url{https://arxiv.org/abs/2609.31602}
+\bibitem{CMT} \raggedright A.~Chang, A.~McDonald and K.~Taylor, \emph{Prescribed projections and efficient coverings by curves in the plane}, Anal. PDE \textbf{19} (2026), no.~10, 1937--1964. \url{https://doi.org/10.2140/apde.2026.19.1937}, \url{https://arxiv.org/abs/2310.08776}
+\bibitem{Davies} \raggedright R.~O.~Davies, \emph{On accessibility of plane sets and differentiation of functions of two real variables}, Proc. Cambridge Philos. Soc. \textbf{48} (1952), 215--232. \url{https://doi.org/10.1017/S0305004100027584}
+\bibitem{Sard} \raggedright A.~Sard, \emph{The measure of the critical values of differentiable maps}, Bull. Amer. Math. Soc. \textbf{48} (1942), 883--890. \url{https://doi.org/10.1090/S0002-9904-1942-07811-6}
+\bibitem{SS} \raggedright K.~Simon and B.~Solomyak, \emph{Visibility for self-similar sets of dimension one in the plane}, Real Anal. Exchange \textbf{32} (2006/07), no.~1, 67--78. \url{https://projecteuclid.org/euclid.rae/1184700037}
+\bibitem{ST1} \raggedright K.~Simon and K.~Taylor, \emph{Dimension and measure of sums of planar sets and curves}, Mathematika \textbf{68} (2022), no.~4, 1364--1392. \url{https://doi.org/10.1112/mtk.12168}, \url{https://arxiv.org/abs/1707.01407}
+\bibitem{ST2} \raggedright K.~Simon and K.~Taylor, \emph{Interior of sums of planar sets and curves}, Math. Proc. Cambridge Philos. Soc. \textbf{168} (2020), no.~1, 119--148. \url{https://doi.org/10.1017/S0305004118000580}, \url{https://arxiv.org/abs/1707.01420}
+\bibitem{Katay} \raggedright T.~K\'atay, \emph{The intersection of typical Besicovitch sets with lines}, preprint, 2019. \url{https://arxiv.org/abs/1912.12349}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{Talagrand} \raggedright M.~Talagrand, \emph{Sur la mesure de la projection d'un compact et certaines familles de cercles}, Bull. Sci. Math. (2) \textbf{104} (1980), 225--231.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.9}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$\mathbb R$, $\mathbb R^2$, $Q$, $z=(x,y)$ & real line; plane; unit square; point of the plane & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:Q]{p.~\pageref*{par:Q}}\\[4pt]
+$|\cdot|$, $|E|$ & Euclidean norm or absolute value; Lebesgue (outer) measure of a set $E$ on the line & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:Q]{p.~\pageref*{par:Q}}\\[4pt]
+$f$, $\nabla f$, $f_x$, $f_y$, $f_{xx}$, $f_{xy}$, $f_{yy}$ & real function; its gradient; its partial derivatives & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:f]{p.~\pageref*{par:f}}\\[4pt]
+$C_f$, straight levels & curvature expression of the levels of $f$; the condition that it is zero & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:f]{p.~\pageref*{par:f}}\\[4pt]
+$p$, $F_p$, $D_p$ & pin; distance and squared distance from $p$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:p]{p.~\pageref*{par:p}}\\[4pt]
+$h$, $\mathcal H^h$, $\mathcal H^s$ & gauge; Hausdorff measures & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:h]{p.~\pageref*{par:h}}\\[4pt]
+$N_t(E)$, $t$, $\dim_{\mathrm H}$, $\underline\dim_{\mathrm B}$ & covering number at scale $t$; Hausdorff and lower box dimension & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:h]{p.~\pageref*{par:h}}\\[4pt]
+$K$, $R_0$, $\varepsilon$ & the compact set; bound for pins; loss at the ends of the interval & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:Kdef]{p.~\pageref*{par:Kdef}}\\[4pt]
+$O$, $C^2(O)$ & open set; twice continuously differentiable functions on it & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:O]{p.~\pageref*{par:O}}\\[4pt]
+$E$ & bounded set in (iii) & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:E]{p.~\pageref*{par:E}}\\[4pt]
+$u$, $u\cdot K$ & unit vector; projection of $K$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:uu]{p.~\pageref*{par:uu}}\\[4pt]
+$c$ & centre of a radial projection & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:cc]{p.~\pageref*{par:cc}}\\[4pt]
+$A$ & invertible matrix & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:AA]{p.~\pageref*{par:AA}}\\[4pt]
+$q$, $a$, $b$ & polynomial of one variable; coefficients of a linear form & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:q]{p.~\pageref*{par:q}}\\[4pt]
+$R$, $\lambda$ & bound for pins; length of an interval & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:R]{p.~\pageref*{par:R}}\\[4pt]
+$S^1$, $r$, $d$ & unit circle; radius of a circle; radius of a disc & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:S1]{p.~\pageref*{par:S1}}\\[4pt]
+$a$, $b$ & ends of a range of radii & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:S1]{p.~\pageref*{par:S1}}\\[4pt]
+$I$, $e$ & segment and its direction & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:seg]{p.~\pageref*{par:seg}}\\[4pt]
+$h_i$ & gauge in a list & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:hi]{p.~\pageref*{par:hi}}\\[4pt]
+$u_\varphi$, $u'_\varphi$, $\varphi$ & unit vector of angle $\varphi$; its derivative; angle & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:u]{p.~\pageref*{par:u}}\\[4pt]
+$\psi$ & angle of the gradient & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:u]{p.~\pageref*{par:u}}\\[4pt]
+$D$, $\mathcal P(D,n)$, $C^1(D)$ & closed disc; class of functions with curved levels; continuously differentiable functions & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:PDn]{p.~\pageref*{par:PDn}}\\[4pt]
+$N_g$ & unit normal of the levels of $g$ & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:Ng]{p.~\pageref*{par:Ng}}\\[4pt]
+$G$, $\hat z$ & open set; base point & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:arc]{p.~\pageref*{par:arc}}\\[4pt]
+$Y$ & arc of a level & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:Y]{p.~\pageref*{par:Y}}\\[4pt]
+$\xi$, $\zeta$, $l$, $l'$ & local coordinates; sides of a rectangle & \hyperref[s:levels]{\S\ref*{s:levels}} & \hyperref[par:xi]{p.~\pageref*{par:xi}}\\[4pt]
+$j$, $(U,P)$, $c$, $r$, $U'$ & order; straight pair; centre and radius of its disc $U$; smaller disc & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:pair]{p.~\pageref*{par:pair}}\\[4pt]
+$\nu$ & direction of the gradient of $P$ at the centre $c$ of $U$ & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:nu]{p.~\pageref*{par:nu}}\\[4pt]
+$M$, $b_M(\varphi)$ & odd integer; the function $2\sin(M\varphi)$ & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:b]{p.~\pageref*{par:b}}\\[4pt]
+$E_M(U,P)$ & values of $P$ on level lines close to the oscillating family & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:EM]{p.~\pageref*{par:EM}}\\[4pt]
+$\sigma$, $\delta(\sigma)$, $a(\sigma)$, $T(\sigma)$ & position on the diameter; the point there; its angle and its offset & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:sigma]{p.~\pageref*{par:sigma}}\\[4pt]
+$r_*$ & half-length $r/(2\cos\frac1{10})$ of the part of the diameter that is used & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:rstar]{p.~\pageref*{par:rstar}}\\[4pt]
+$\nu'$, $\varrho$ & unit vector orthogonal to $\nu$; the number $r/2$ & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:nup]{p.~\pageref*{par:nup}}\\[4pt]
+$\tau$, $\tau(\sigma)$ & parameter of the point where a chord meets the second line & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:nup]{p.~\pageref*{par:nup}}\\[4pt]
+$\Sigma_M$, $G_M$ & exceptional set of positions; the function defining it & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:SigmaM]{p.~\pageref*{par:SigmaM}}\\[4pt]
+$L$ & bound for the second derivative of $a$ & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:La]{p.~\pageref*{par:La}}\\[4pt]
+$Z$ & positions with stationary normal & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:Zs]{p.~\pageref*{par:Zs}}\\[4pt]
+$I$, $m$ & interval of positions with turning normal; bound for $1/|a'|$ & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:Im]{p.~\pageref*{par:Im}}\\[4pt]
+$\epsilon$ & measure left outside the chosen intervals & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:epsi]{p.~\pageref*{par:epsi}}\\[4pt]
+$\kappa$ & small parameter & \hyperref[s:lines]{\S\ref*{s:lines}} & \hyperref[par:kappa]{p.~\pageref*{par:kappa}}\\[4pt]
+mosaic, $\operatorname{int}$ & finite union of squares in $Q$; interior & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:square]{p.~\pageref*{par:square}}\\[4pt]
+$\mathcal T$, $(D,g,s)$, $S$ & curved family; its triples of disc, function and value; mosaic & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:T]{p.~\pageref*{par:T}}\\[4pt]
+$\eta$ & bound for images & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:eta]{p.~\pageref*{par:eta}}\\[4pt]
+$W$ & new mosaic & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:W]{p.~\pageref*{par:W}}\\[4pt]
+$q$ & square of a mosaic & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:qsq]{p.~\pageref*{par:qsq}}\\[4pt]
+$\lambda_0$, $\Phi$ & smallest length of an interval of angles; such an interval & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:M]{p.~\pageref*{par:M}}\\[4pt]
+$\alpha$, $B$, $\theta$ & angular margin; disc; angle of the normal at its centre & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:ball]{p.~\pageref*{par:ball}}\\[4pt]
+$\beta$, $u_\beta$ & angle and direction of a segment & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:beta]{p.~\pageref*{par:beta}}\\[4pt]
+$c_0$, $C_0$ & bounds for derivatives & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:c0]{p.~\pageref*{par:c0}}\\[4pt]
+$\Gamma_0$, $J$ & first segment; number of discs & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:J]{p.~\pageref*{par:J}}\\[4pt]
+$L_0$, $H_0$, $\Lambda$, $\omega$, $\Delta$, $a_0$ & length of the first segment; rate of lengthening; bound for total length; share of $\eta$; gap; radius & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:H0]{p.~\pageref*{par:H0}}\\[4pt]
+$\beta_i$, $B^k$, $c_k$ & angle of stage $i$; small disc of piece $k$; its centre & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:stages]{p.~\pageref*{par:stages}}\\[4pt]
+$\ell$, $\delta$ & half-length of a segment; change of angle & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:ell]{p.~\pageref*{par:ell}}\\[4pt]
+$n_i$, $r_i$ & number of segments and width of the neighbourhoods at stage $i$ & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:ni]{p.~\pageref*{par:ni}}\\[4pt]
+$\Gamma$ & union of the last segments & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:Gamma]{p.~\pageref*{par:Gamma}}\\[4pt]
+$W_{B,k}$ & union of the squares from piece $k$ for the disc $B$ & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:WBk]{p.~\pageref*{par:WBk}}\\[4pt]
+$\Lambda_k$, $n_{i,k}$ & length bound and number of segments at stage $i$ for piece $k$ & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:Lk]{p.~\pageref*{par:Lk}}\\[4pt]
+$m$ & number of the last stage & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:laststage]{p.~\pageref*{par:laststage}}\\[4pt]
+$I$ & segment of stage $i$ & \hyperref[s:finite]{\S\ref*{s:finite}} & \hyperref[par:laststage]{p.~\pageref*{par:laststage}}\\[4pt]
+$A_0$, $V$ & constant; mosaic of small squares & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:A0]{p.~\pageref*{par:A0}}\\[4pt]
+$G_q$ & margin of a triple in a square & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:Gq]{p.~\pageref*{par:Gq}}\\[4pt]
+$\gamma$, $L_1$ & lower bound for the margin; Lipschitz constant & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:gamma]{p.~\pageref*{par:gamma}}\\[4pt]
+$Y_q$ & network in the square $q$ & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:Yq]{p.~\pageref*{par:Yq}}\\[4pt]
+$a$ & spacing of the points chosen in a square & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:spacing]{p.~\pageref*{par:spacing}}\\[4pt]
+$l$ & length of a segment & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:J1]{p.~\pageref*{par:J1}}\\[4pt]
+$J_1$, $L_2$ & number and total length of the segments of the networks & \hyperref[s:net]{\S\ref*{s:net}} & \hyperref[par:J1]{p.~\pageref*{par:J1}}\\[4pt]
+$\Xi$ & compact set of pairs of a pin and a squared distance & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:Xi]{p.~\pageref*{par:Xi}}\\[4pt]
+$\mathcal T_0$, $S_0$ & triples for the pins with $|p|\le R_0$; the square $Q$ & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:T0]{p.~\pageref*{par:T0}}\\[4pt]
+$D_i$ & rational discs & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:Di]{p.~\pageref*{par:Di}}\\[4pt]
+$S_j$, $\mathcal T_j$ & mosaic and curved family of step $j$ & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:Sj]{p.~\pageref*{par:Sj}}\\[4pt]
+$\mathcal N_\iota$, $I_\iota$, $\mathcal T_j'$ & neighbourhoods and intervals; new triples for curved levels & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:Ni]{p.~\pageref*{par:Ni}}\\[4pt]
+$l$ & number of neighbourhoods & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:Ni]{p.~\pageref*{par:Ni}}\\[4pt]
+$e_1$, $z_j$, $d_j$, $\mathcal T_j''$, $\varrho$ & first unit vector; centre and radius of a disc in $S_{j-1}$; new triples for circles; radius of a circle & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:zj]{p.~\pageref*{par:zj}}\\[4pt]
+$M_j$, $A_j$, $t_j$ & odd integer, constant and scale of step $j$ & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:Aj]{p.~\pageref*{par:Aj}}\\[4pt]
+$c_1$, $t_0$ & constants in the case that (i) fails & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:c1]{p.~\pageref*{par:c1}}\\[4pt]
+$\gamma$, $L$, $Z$ & curve parametrized by arclength; its length; preimage of $K$ & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:curve]{p.~\pageref*{par:curve}}\\[4pt]
+$m$ & order of a zero of $C_f$ & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:zeroorder]{p.~\pageref*{par:zeroorder}}\\[4pt]
+$h_1$, $h_2$ & two gauges & \hyperref[s:limits]{\S\ref*{s:limits}} & \hyperref[par:h12]{p.~\pageref*{par:h12}}\\[4pt]
+$r_k$ & the point $2^{-2^k}$ & \hyperref[s:limits]{\S\ref*{s:limits}} & \hyperref[par:rk]{p.~\pageref*{par:rk}}
+\end{longtable}
+\endgroup
+\end{document}
